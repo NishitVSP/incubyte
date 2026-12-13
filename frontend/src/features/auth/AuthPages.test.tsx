@@ -45,6 +45,20 @@ describe('Authentication forms', () => {
     expect(store.getState().auth.user?.email).toBe('demo@example.com');
   });
 
+  it('blocks signup when password and confirm password do not match', async () => {
+    const user = userEvent.setup();
+
+    renderWithProviders(<SignupPage />);
+    await user.type(screen.getByLabelText(/full name/i), 'Nishit');
+    await user.type(screen.getByLabelText(/email address/i), 'nishit@example.com');
+    await user.type(screen.getByLabelText(/^password/i), 'Secret123!');
+    await user.type(screen.getByLabelText(/confirm password/i), 'Different123!');
+    await user.click(screen.getByRole('button', { name: /create account/i }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Passwords do not match.');
+    expect(registerMock).not.toHaveBeenCalled();
+  });
+
   it('displays API errors when signup fails', async () => {
     const user = userEvent.setup();
     registerMock.mockReturnValue({
@@ -57,7 +71,8 @@ describe('Authentication forms', () => {
     renderWithProviders(<SignupPage />);
     await user.type(screen.getByLabelText(/full name/i), 'Nishit');
     await user.type(screen.getByLabelText(/email address/i), 'dup@example.com');
-    await user.type(screen.getByLabelText(/password/i), 'Secret123!');
+    await user.type(screen.getByLabelText(/^password/i), 'Secret123!');
+    await user.type(screen.getByLabelText(/confirm password/i), 'Secret123!');
     await user.click(screen.getByRole('button', { name: /create account/i }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent(

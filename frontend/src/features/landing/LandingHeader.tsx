@@ -18,8 +18,7 @@ import { toggleTheme } from '../../store/themeSlice';
 
 const SECTION_LINKS = [
   { label: 'How it works', href: '#how-it-works' },
-  { label: 'Venues', href: '#venue-showcase' },
-  { label: 'Live Feed', href: '#live-ticker' }
+  { label: 'Venues', href: '#venue-showcase' }
 ];
 
 export function LandingHeader() {

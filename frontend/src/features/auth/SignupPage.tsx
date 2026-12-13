@@ -15,11 +15,18 @@ export function SignupPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
+
+    if (password !== confirmPassword) {
+      setErrorMsg('Passwords do not match.');
+      return;
+    }
+
     try {
       const response = await register({
         name: name.trim(),
@@ -72,6 +79,17 @@ export function SignupPage() {
             helperText="Minimum 6 characters"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            autoComplete="new-password"
+          />
+
+          <TextField
+            label="Confirm password"
+            type="password"
+            size="small"
+            fullWidth
+            required
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
             autoComplete="new-password"
           />
 
