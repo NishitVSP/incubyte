@@ -3,12 +3,12 @@ import { createTheme } from '@mui/material/styles';
 export type ThemeMode = 'light' | 'dark';
 
 /**
- * Builds the EventDesk MUI theme with strict 2-4px corner radii and zero drop shadows.
+ * Builds the black-and-pink EventDesk MUI theme with strict 2-4px corner radii and sans/mono typography.
  */
 export function createAppTheme(mode: ThemeMode) {
   const isLight = mode === 'light';
-  const borderColor = isLight ? '#D8D3C8' : '#2E2D29';
-  const primaryMain = isLight ? '#C84B31' : '#E06348';
+  const borderColor = isLight ? '#E2D5DC' : '#2D2629';
+  const primaryMain = isLight ? '#E11D74' : '#FF2E86';
 
   return createTheme({
     palette: {
@@ -18,24 +18,24 @@ export function createAppTheme(mode: ThemeMode) {
         contrastText: '#FFFFFF'
       },
       secondary: {
-        main: isLight ? '#2C3531' : '#9AA59F'
+        main: isLight ? '#3B3036' : '#F6F4F5'
       },
       success: {
-        main: isLight ? '#1E6B47' : '#3FA474'
+        main: isLight ? '#15803D' : '#34D399'
       },
       warning: {
-        main: isLight ? '#A66A15' : '#D99B38'
+        main: isLight ? '#B45309' : '#FBBF24'
       },
       error: {
-        main: isLight ? '#9E2A2B' : '#E05A5B'
+        main: isLight ? '#BE123C' : '#FB7185'
       },
       background: {
-        default: isLight ? '#F7F5F0' : '#121211',
-        paper: isLight ? '#FFFFFF' : '#1A1A18'
+        default: isLight ? '#FAF7F8' : '#0D0C0D',
+        paper: isLight ? '#FFFFFF' : '#151314'
       },
       text: {
-        primary: isLight ? '#141413' : '#F2EFE9',
-        secondary: isLight ? '#5C5A54' : '#A8A399'
+        primary: isLight ? '#141113' : '#F6F4F5',
+        secondary: isLight ? '#655A60' : '#9E9499'
       },
       divider: borderColor
     },
@@ -44,14 +44,12 @@ export function createAppTheme(mode: ThemeMode) {
     },
     typography: {
       fontFamily: '"IBM Plex Sans", system-ui, sans-serif',
-      h1: { fontFamily: '"Newsreader", Georgia, serif', fontWeight: 600, letterSpacing: '-0.02em' },
-      h2: {
-        fontFamily: '"Newsreader", Georgia, serif',
-        fontWeight: 600,
-        letterSpacing: '-0.015em'
-      },
-      h3: { fontFamily: '"Newsreader", Georgia, serif', fontWeight: 500, letterSpacing: '-0.01em' },
-      h4: { fontFamily: '"Newsreader", Georgia, serif', fontWeight: 500 },
+      h1: { fontWeight: 700, letterSpacing: '-0.025em' },
+      h2: { fontWeight: 700, letterSpacing: '-0.02em' },
+      h3: { fontWeight: 600, letterSpacing: '-0.02em' },
+      h4: { fontWeight: 600, letterSpacing: '-0.015em' },
+      h5: { fontWeight: 600, letterSpacing: '-0.01em' },
+      h6: { fontWeight: 600 },
       button: { textTransform: 'none', fontWeight: 600 }
     },
     components: {
@@ -122,7 +120,7 @@ export function createAppTheme(mode: ThemeMode) {
           head: {
             fontWeight: 600,
             fontSize: '0.75rem',
-            letterSpacing: '0.03em',
+            letterSpacing: '0.04em',
             textTransform: 'uppercase'
           }
         }

@@ -7,7 +7,9 @@ import {
   DialogTitle,
   MenuItem,
   Stack,
-  TextField
+  TextField,
+  useMediaQuery,
+  useTheme
 } from '@mui/material';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useCreateEventMutation, useUpdateEventMutation } from '../../api/eventsApi';
@@ -39,6 +41,8 @@ function toLocalDateTimeInput(iso: string): string {
 }
 
 export function EventFormDialog({ open, editingEvent, onClose, onSaved }: EventFormDialogProps) {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const [createEvent, { isLoading: isCreating }] = useCreateEventMutation();
   const [updateEvent, { isLoading: isUpdating }] = useUpdateEventMutation();
 
@@ -103,9 +107,9 @@ export function EventFormDialog({ open, editingEvent, onClose, onSaved }: EventF
   };
 
   return (
-    <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
+    <Dialog open={open} onClose={onClose} fullScreen={isMobile} fullWidth maxWidth="sm">
       <form onSubmit={handleSubmit}>
-        <DialogTitle className="font-serif text-xl font-semibold">
+        <DialogTitle className="text-xl font-bold">
           {editingEvent ? 'Edit Event' : 'Create Event'}
         </DialogTitle>
         <DialogContent dividers>

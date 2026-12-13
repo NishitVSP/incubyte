@@ -26,12 +26,13 @@ export function MyBookingsPage() {
   };
 
   return (
-    <Box className="space-y-6">
-      <div className="border-b border-[var(--border-hairline)] pb-5">
-        <Typography variant="h3" component="h1" className="text-3xl font-semibold">
+    <Box className="space-y-5 sm:space-y-6">
+      <div className="border-b border-[var(--border-hairline)] pb-4 sm:pb-5">
+        <Typography variant="h4" component="h1" className="text-2xl font-bold sm:text-3xl">
           My Bookings
         </Typography>
-        <Typography variant="body2" color="text.secondary" className="mt-1">
+        <div className="mt-2 h-0.5 w-14 bg-[#FF2E86]" />
+        <Typography variant="body2" color="text.secondary" className="mt-2">
           Confirmed and cancelled reservations. Eligible tickets can be cancelled prior to event
           start.
         </Typography>
@@ -61,11 +62,11 @@ export function MyBookingsPage() {
         </Paper>
       ) : bookings.length === 0 ? (
         <Paper className="p-8 text-center">
-          <Typography variant="h6" className="font-serif">
+          <Typography variant="h6" className="font-semibold">
             No bookings yet
           </Typography>
           <Typography variant="body2" color="text.secondary" className="mt-1">
-            Reserve tickets from the Upcoming Events ledger to see them listed here.
+            Reserve tickets from Upcoming Events to see them listed here.
           </Typography>
         </Paper>
       ) : (
@@ -83,7 +84,7 @@ export function MyBookingsPage() {
               >
                 <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs text-[var(--ink-muted)]">
+                    <span className="font-mono text-xs text-[#FF2E86]">
                       {booking.event.eventCode}
                     </span>
                     <Chip
@@ -97,7 +98,7 @@ export function MyBookingsPage() {
                   <Typography
                     variant="h6"
                     component="h2"
-                    className="font-serif text-xl font-medium"
+                    className="text-lg font-semibold sm:text-xl"
                   >
                     {booking.event.name}
                   </Typography>
@@ -114,8 +115,8 @@ export function MyBookingsPage() {
                   </Typography>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-5 sm:justify-end">
-                  <div className="text-left sm:text-right">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+                  <div className="flex items-center justify-between sm:block sm:text-right">
                     <div className="font-mono text-sm tabular-nums">
                       {booking.tickets} × {formatPrice(booking.unitPrice)}
                     </div>
@@ -130,6 +131,7 @@ export function MyBookingsPage() {
                     size="small"
                     disabled={!canCancel || isCancelling}
                     onClick={() => handleCancel(booking.id, booking.event.name)}
+                    className="w-full sm:w-auto"
                     sx={{ minWidth: 96 }}
                   >
                     Cancel

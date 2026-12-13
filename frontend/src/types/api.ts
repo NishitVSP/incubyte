@@ -2,10 +2,12 @@ export type UserRole = 'user' | 'admin';
 export type BookingStatus = 'confirmed' | 'cancelled';
 
 export const EVENT_CATEGORIES = [
+  'movie',
+  'comedy',
   'concert',
-  'conference',
   'sports',
   'theatre',
+  'conference',
   'festival',
   'workshop',
   'other'

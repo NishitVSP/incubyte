@@ -10,7 +10,7 @@ function loadInitialTheme(): ThemeMode {
   } catch {
     // Ignore storage errors
   }
-  return 'light';
+  return 'dark';
 }
 
 const themeSlice = createSlice({

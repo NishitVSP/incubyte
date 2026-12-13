@@ -45,12 +45,12 @@ describe('AppShell', () => {
             createdAt: '2026-12-13T00:00:00.000Z'
           }
         },
-        theme: { mode: 'light' }
+        theme: { mode: 'dark' }
       }
     });
 
     expect(screen.getByRole('link', { name: /admin desk/i })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /toggle color theme/i }));
-    expect(store.getState().theme.mode).toBe('dark');
+    expect(store.getState().theme.mode).toBe('light');
   });
 });

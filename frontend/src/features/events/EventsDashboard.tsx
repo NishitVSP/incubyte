@@ -1,13 +1,17 @@
+import FilterListIcon from '@mui/icons-material/FilterList';
 import {
   Alert,
   Box,
   Button,
   Chip,
+  Collapse,
   MenuItem,
   Paper,
   Skeleton,
   TextField,
-  Typography
+  Typography,
+  useMediaQuery,
+  useTheme
 } from '@mui/material';
 import { useMemo, useState } from 'react';
 import { useGetEventsQuery, useSearchEventsQuery } from '../../api/eventsApi';
@@ -16,6 +20,10 @@ import { EVENT_CATEGORIES, type EventItem, type EventSearchParams } from '../../
 import { BookTicketsDialog } from './BookTicketsDialog';
 
 export function EventsDashboard() {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const [filtersOpen, setFiltersOpen] = useState(false);
+
   const [nameFilter, setNameFilter] = useState('');
   const [venueFilter, setVenueFilter] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('');
@@ -60,27 +68,42 @@ export function EventsDashboard() {
   };
 
   return (
-    <Box className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-hairline)] pb-5 sm:flex-row sm:items-end">
+    <Box className="space-y-5 sm:space-y-6">
+      <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-hairline)] pb-4 sm:flex-row sm:items-end sm:pb-5">
         <div>
-          <Typography variant="h3" component="h1" className="text-3xl font-semibold">
+          <Typography variant="h4" component="h1" className="text-2xl font-bold sm:text-3xl">
             Upcoming Events
           </Typography>
-          <Typography variant="body2" color="text.secondary" className="mt-1">
-            Live box-office schedule. Seat availability updates automatically across open sessions.
+          <div className="mt-2 h-0.5 w-14 bg-[#FF2E86]" />
+          <Typography variant="body2" color="text.secondary" className="mt-2">
+            Pick an event to view its live seating layout and reserve tickets.
           </Typography>
         </div>
 
-        <div className="flex items-center gap-6 font-mono text-xs tabular-nums">
-          <div>
-            <span className="block text-[var(--ink-muted)]">LISTED</span>
-            <span className="text-base font-semibold">{events.length}</span>
+        <div className="flex items-center justify-between gap-6 font-mono text-xs tabular-nums sm:justify-end">
+          <div className="flex items-center gap-6">
+            <div>
+              <span className="block text-[var(--ink-muted)]">LISTED</span>
+              <span className="text-base font-semibold">{events.length}</span>
+            </div>
+            <div className="h-7 w-px bg-[var(--border-hairline)]" />
+            <div>
+              <span className="block text-[var(--ink-muted)]">SEATS OPEN</span>
+              <span className="text-base font-semibold text-[#FF2E86]">{totalSeatsOpen}</span>
+            </div>
           </div>
-          <div className="h-7 w-px bg-[var(--border-hairline)]" />
-          <div>
-            <span className="block text-[var(--ink-muted)]">SEATS OPEN</span>
-            <span className="text-base font-semibold">{totalSeatsOpen}</span>
-          </div>
+
+          {isMobile && (
+            <Button
+              size="small"
+              variant="outlined"
+              color="inherit"
+              startIcon={<FilterListIcon />}
+              onClick={() => setFiltersOpen((prev) => !prev)}
+            >
+              {filtersOpen ? 'Hide' : 'Filters'}
+            </Button>
+          )}
         </div>
       </div>
 
@@ -90,83 +113,85 @@ export function EventsDashboard() {
         </Alert>
       )}
 
-      <Paper className="p-4">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <TextField
-            label="Event name"
-            size="small"
-            value={nameFilter}
-            onChange={(e) => setNameFilter(e.target.value)}
-            placeholder="Search title..."
-          />
-          <TextField
-            label="Venue"
-            size="small"
-            value={venueFilter}
-            onChange={(e) => setVenueFilter(e.target.value)}
-            placeholder="Filter venue..."
-          />
-          <TextField
-            label="Category"
-            size="small"
-            select
-            value={categoryFilter}
-            onChange={(e) => setCategoryFilter(e.target.value)}
-          >
-            <MenuItem value="">All categories</MenuItem>
-            {EVENT_CATEGORIES.map((cat) => (
-              <MenuItem key={cat} value={cat}>
-                {cat}
-              </MenuItem>
-            ))}
-          </TextField>
-          <div className="grid grid-cols-2 gap-2">
+      <Collapse in={!isMobile || filtersOpen}>
+        <Paper className="p-3.5 sm:p-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <TextField
-              label="Min $"
-              type="number"
+              label="Event name"
               size="small"
-              value={minPrice}
-              onChange={(e) => setMinPrice(e.target.value)}
-              inputProps={{ min: 0, step: '0.01' }}
+              value={nameFilter}
+              onChange={(e) => setNameFilter(e.target.value)}
+              placeholder="Search title..."
             />
             <TextField
-              label="Max $"
-              type="number"
+              label="Venue"
               size="small"
-              value={maxPrice}
-              onChange={(e) => setMaxPrice(e.target.value)}
-              inputProps={{ min: 0, step: '0.01' }}
-            />
-          </div>
-        </div>
-
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <TextField
-              label="From date"
-              type="date"
-              size="small"
-              InputLabelProps={{ shrink: true }}
-              value={fromDate}
-              onChange={(e) => setFromDate(e.target.value)}
+              value={venueFilter}
+              onChange={(e) => setVenueFilter(e.target.value)}
+              placeholder="Filter venue..."
             />
             <TextField
-              label="To date"
-              type="date"
+              label="Category"
               size="small"
-              InputLabelProps={{ shrink: true }}
-              value={toDate}
-              onChange={(e) => setToDate(e.target.value)}
-            />
+              select
+              value={categoryFilter}
+              onChange={(e) => setCategoryFilter(e.target.value)}
+            >
+              <MenuItem value="">All categories</MenuItem>
+              {EVENT_CATEGORIES.map((cat) => (
+                <MenuItem key={cat} value={cat}>
+                  {cat}
+                </MenuItem>
+              ))}
+            </TextField>
+            <div className="grid grid-cols-2 gap-2">
+              <TextField
+                label="Min $"
+                type="number"
+                size="small"
+                value={minPrice}
+                onChange={(e) => setMinPrice(e.target.value)}
+                inputProps={{ min: 0, step: '0.01' }}
+              />
+              <TextField
+                label="Max $"
+                type="number"
+                size="small"
+                value={maxPrice}
+                onChange={(e) => setMaxPrice(e.target.value)}
+                inputProps={{ min: 0, step: '0.01' }}
+              />
+            </div>
           </div>
 
-          {hasActiveFilter && (
-            <Button size="small" variant="outlined" color="inherit" onClick={handleResetFilters}>
-              Clear filters
-            </Button>
-          )}
-        </div>
-      </Paper>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+            <div className="grid w-full grid-cols-1 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
+              <TextField
+                label="From date"
+                type="date"
+                size="small"
+                InputLabelProps={{ shrink: true }}
+                value={fromDate}
+                onChange={(e) => setFromDate(e.target.value)}
+              />
+              <TextField
+                label="To date"
+                type="date"
+                size="small"
+                InputLabelProps={{ shrink: true }}
+                value={toDate}
+                onChange={(e) => setToDate(e.target.value)}
+              />
+            </div>
+
+            {hasActiveFilter && (
+              <Button size="small" variant="outlined" color="inherit" onClick={handleResetFilters}>
+                Clear filters
+              </Button>
+            )}
+          </div>
+        </Paper>
+      </Collapse>
 
       {activeQuery.isError && (
         <Alert severity="error">
@@ -185,7 +210,7 @@ export function EventsDashboard() {
         </Paper>
       ) : events.length === 0 ? (
         <Paper className="p-8 text-center">
-          <Typography variant="h6" className="font-serif">
+          <Typography variant="h6" className="font-semibold">
             No matching upcoming events
           </Typography>
           <Typography variant="body2" color="text.secondary" className="mt-1">
@@ -206,11 +231,11 @@ export function EventsDashboard() {
               <div
                 key={event.id}
                 data-testid={`event-row-${event.id}`}
-                className="flex flex-col justify-between gap-4 p-4 transition-colors hover:bg-[var(--bg-subtle)]/40 sm:flex-row sm:items-center sm:px-5"
+                className="flex flex-col justify-between gap-4 p-4 transition-colors hover:bg-[var(--bg-subtle)]/50 sm:flex-row sm:items-center sm:px-5"
               >
                 <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-medium text-[var(--ink-muted)]">
+                    <span className="font-mono text-xs font-medium text-[#FF2E86]">
                       {event.eventCode}
                     </span>
                     <Chip label={event.category} size="small" variant="outlined" />
@@ -219,7 +244,7 @@ export function EventsDashboard() {
                   <Typography
                     variant="h6"
                     component="h2"
-                    className="font-serif text-xl font-medium"
+                    className="text-lg font-semibold sm:text-xl"
                   >
                     {event.name}
                   </Typography>
@@ -232,18 +257,18 @@ export function EventsDashboard() {
                   </Typography>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-4 sm:justify-end">
-                  <div className="text-left sm:text-right">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+                  <div className="flex items-center justify-between sm:block sm:text-right">
                     <div className="font-mono text-base font-semibold tabular-nums">
                       {formatPrice(event.ticketPrice)}
                     </div>
                     <div
                       className={`font-mono text-xs tabular-nums ${
                         soldOut
-                          ? 'text-red-700 dark:text-red-400'
+                          ? 'text-rose-400'
                           : event.seatsAvailable <= 10
-                            ? 'text-amber-700 dark:text-amber-400'
-                            : 'text-emerald-700 dark:text-emerald-400'
+                            ? 'text-amber-400'
+                            : 'text-emerald-400'
                       }`}
                     >
                       {soldOut ? '0 seats left' : `${event.seatsAvailable} seats left`}
@@ -255,7 +280,8 @@ export function EventsDashboard() {
                     size="small"
                     disabled={disabled}
                     onClick={() => setSelectedEvent(event)}
-                    sx={{ minWidth: 96 }}
+                    className="w-full sm:w-auto"
+                    sx={{ minWidth: 104 }}
                   >
                     {buttonLabel}
                   </Button>

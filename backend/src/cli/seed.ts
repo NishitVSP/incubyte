@@ -72,6 +72,33 @@ async function main(): Promise<void> {
       eventTime: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
       ticketPriceCents: 3500,
       seatsAvailable: 0
+    },
+    {
+      eventCode: 'MOV-2027-05',
+      name: 'Neon Metropolis — IMAX 70mm',
+      venue: 'PVR Director’s Cut, Delhi',
+      category: 'movie',
+      eventTime: new Date(Date.now() + 4 * 24 * 60 * 60 * 1000),
+      ticketPriceCents: 1650,
+      seatsAvailable: 34
+    },
+    {
+      eventCode: 'COM-2027-06',
+      name: 'Late Night Crowdwork Special',
+      venue: 'The Habitat, Mumbai',
+      category: 'comedy',
+      eventTime: new Date(Date.now() + 6 * 24 * 60 * 60 * 1000),
+      ticketPriceCents: 1400,
+      seatsAvailable: 22
+    },
+    {
+      eventCode: 'SPT-2027-07',
+      name: 'Western Premier T20 Qualifier',
+      venue: 'Narendra Modi Stadium, Ahmedabad',
+      category: 'sports',
+      eventTime: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000),
+      ticketPriceCents: 4200,
+      seatsAvailable: 48
     }
   ];
 

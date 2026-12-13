@@ -16,7 +16,6 @@ export default {
     },
     extend: {
       fontFamily: {
-        serif: ['"Newsreader"', 'Georgia', 'serif'],
         sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'monospace']
       }
