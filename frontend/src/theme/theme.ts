@@ -45,7 +45,11 @@ export function createAppTheme(mode: ThemeMode) {
     typography: {
       fontFamily: '"IBM Plex Sans", system-ui, sans-serif',
       h1: { fontFamily: '"Newsreader", Georgia, serif', fontWeight: 600, letterSpacing: '-0.02em' },
-      h2: { fontFamily: '"Newsreader", Georgia, serif', fontWeight: 600, letterSpacing: '-0.015em' },
+      h2: {
+        fontFamily: '"Newsreader", Georgia, serif',
+        fontWeight: 600,
+        letterSpacing: '-0.015em'
+      },
       h3: { fontFamily: '"Newsreader", Georgia, serif', fontWeight: 500, letterSpacing: '-0.01em' },
       h4: { fontFamily: '"Newsreader", Georgia, serif', fontWeight: 500 },
       button: { textTransform: 'none', fontWeight: 600 }
