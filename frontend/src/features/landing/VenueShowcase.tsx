@@ -1,6 +1,6 @@
 import { Button, Typography } from '@mui/material';
-import { useState } from 'react';
-import { Link as RouterLink } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import { Reveal } from '../../components/Reveal';
 import { SeatMapPicker } from '../events/SeatMapPicker';
 
@@ -44,8 +44,21 @@ const SHOWCASE_VENUES = [
 ];
 
 export function VenueShowcase() {
+  const [searchParams] = useSearchParams();
   const [selectedKey, setSelectedKey] = useState('movie');
   const [selectedSeats, setSelectedSeats] = useState<string[]>(['C-4', 'C-5']);
+
+  useEffect(() => {
+    const venueParam = searchParams.get('venue');
+    if (venueParam && SHOWCASE_VENUES.some((v) => v.key === venueParam)) {
+      setSelectedKey(venueParam);
+      setSelectedSeats([]);
+      const el = document.getElementById('venue-showcase');
+      if (el && typeof el.scrollIntoView === 'function') {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  }, [searchParams]);
 
   const current = SHOWCASE_VENUES.find((v) => v.key === selectedKey) ?? SHOWCASE_VENUES[0]!;
 

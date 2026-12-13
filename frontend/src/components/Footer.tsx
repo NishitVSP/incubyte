@@ -50,11 +50,39 @@ export function Footer() {
             <h3 className="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
               Venue Layouts
             </h3>
-            <ul className="space-y-2 text-sm text-[var(--ink-muted)] list-none p-0 m-0">
-              <li>Cinema &amp; Theatre Screen</li>
-              <li>Sports Stadium Oval</li>
-              <li>Comedy Cabaret Stage</li>
-              <li>Concert Pit &amp; Bowl</li>
+            <ul className="space-y-2 text-sm list-none p-0 m-0">
+              <li>
+                <RouterLink
+                  to="/?venue=movie#venue-showcase"
+                  className="text-[var(--ink-primary)] no-underline hover:text-[#FF2E86]"
+                >
+                  Cinema &amp; Theatre Screen
+                </RouterLink>
+              </li>
+              <li>
+                <RouterLink
+                  to="/?venue=sports#venue-showcase"
+                  className="text-[var(--ink-primary)] no-underline hover:text-[#FF2E86]"
+                >
+                  Sports Stadium Oval
+                </RouterLink>
+              </li>
+              <li>
+                <RouterLink
+                  to="/?venue=comedy#venue-showcase"
+                  className="text-[var(--ink-primary)] no-underline hover:text-[#FF2E86]"
+                >
+                  Comedy Cabaret Stage
+                </RouterLink>
+              </li>
+              <li>
+                <RouterLink
+                  to="/?venue=concert#venue-showcase"
+                  className="text-[var(--ink-primary)] no-underline hover:text-[#FF2E86]"
+                >
+                  Concert Pit &amp; Bowl
+                </RouterLink>
+              </li>
             </ul>
           </div>
 

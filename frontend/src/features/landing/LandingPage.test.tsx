@@ -27,5 +27,10 @@ describe('LandingPage', () => {
 
     await user.click(screen.getByRole('button', { name: /comedy club/i }));
     expect(screen.getByText(/comedy stage/i)).toBeInTheDocument();
+
+    expect(screen.getByRole('link', { name: /sports stadium oval/i })).toHaveAttribute(
+      'href',
+      '/?venue=sports#venue-showcase'
+    );
   });
 });
