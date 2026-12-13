@@ -18,10 +18,11 @@ import { useLiveUpdates } from '../sockets/useLiveUpdates';
 import { logout } from '../store/authSlice';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { toggleTheme } from '../store/themeSlice';
+import { Footer } from './Footer';
 import { Logo } from './Logo';
 
 const NAV_ITEMS = [
-  { label: 'Upcoming Events', path: '/' },
+  { label: 'Upcoming Events', path: '/events' },
   { label: 'My Bookings', path: '/bookings' }
 ];
 
@@ -202,6 +203,7 @@ export function AppShell() {
       <main className="mx-auto w-full max-w-6xl flex-1 px-3 py-5 sm:px-6 sm:py-8">
         <Outlet />
       </main>
+      <Footer />
     </Box>
   );
 }

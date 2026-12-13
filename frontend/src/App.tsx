@@ -8,6 +8,7 @@ import { LoginPage } from './features/auth/LoginPage';
 import { SignupPage } from './features/auth/SignupPage';
 import { MyBookingsPage } from './features/bookings/MyBookingsPage';
 import { EventsDashboard } from './features/events/EventsDashboard';
+import { LandingPage } from './features/landing/LandingPage';
 import { useAppSelector } from './store/hooks';
 import { createAppTheme } from './theme/theme';
 
@@ -22,7 +23,7 @@ function RequireAuth({ children }: { children: ReactNode }) {
 function RequireAdmin({ children }: { children: ReactNode }) {
   const user = useAppSelector((state) => state.auth.user);
   if (!user) return <Navigate to="/login" replace />;
-  if (user.role !== 'admin') return <Navigate to="/" replace />;
+  if (user.role !== 'admin') return <Navigate to="/events" replace />;
   return <>{children}</>;
 }
 
@@ -39,6 +40,7 @@ export function App() {
       <CssBaseline />
       <BrowserRouter>
         <Routes>
+          <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/signup" element={<SignupPage />} />
 
@@ -49,7 +51,7 @@ export function App() {
               </RequireAuth>
             }
           >
-            <Route path="/" element={<EventsDashboard />} />
+            <Route path="/events" element={<EventsDashboard />} />
             <Route path="/bookings" element={<MyBookingsPage />} />
             <Route
               path="/admin"

@@ -27,7 +27,7 @@ export function SignupPage() {
         password
       }).unwrap();
       dispatch(setCredentials(response));
-      navigate('/');
+      navigate('/events');
     } catch (err) {
       setErrorMsg(getApiErrorMessage(err, 'Unable to create account.'));
     }

@@ -1,5 +1,6 @@
 import { Box, Paper, Typography } from '@mui/material';
 import type { ReactNode } from 'react';
+import { Link as RouterLink } from 'react-router-dom';
 import { Logo } from '../../components/Logo';
 
 interface AuthLayoutProps {
@@ -13,7 +14,9 @@ export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
     <Box className="flex min-h-screen items-center justify-center bg-[var(--bg-canvas)] px-4 py-8">
       <Box className="w-full max-w-md">
         <div className="mb-6 border-b border-[var(--border-hairline)] pb-4">
-          <Logo />
+          <RouterLink to="/" className="no-underline">
+            <Logo />
+          </RouterLink>
           <div className="mt-3 h-0.5 w-14 bg-[#FF2E86]" />
           <Typography variant="body2" color="text.secondary" className="mt-2">
             Live box-office schedule, interactive seat maps, and instant bookings.

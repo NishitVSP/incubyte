@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
 import { renderWithProviders } from '../test/renderWithProviders';
@@ -9,8 +9,8 @@ vi.mock('../sockets/useLiveUpdates', () => ({
 }));
 
 describe('AppShell', () => {
-  it('hides Admin Desk link for standard users and shows it for admins', () => {
-    const { rerender } = renderWithProviders(<AppShell />, {
+  it('hides Admin Desk link in primary nav for standard users', () => {
+    renderWithProviders(<AppShell />, {
       preloadedState: {
         auth: {
           token: 'tok',
@@ -25,10 +25,9 @@ describe('AppShell', () => {
       }
     });
 
-    expect(screen.queryByRole('link', { name: /admin desk/i })).not.toBeInTheDocument();
+    const nav = screen.getByRole('navigation', { name: /primary navigation/i });
+    expect(within(nav).queryByRole('link', { name: /admin desk/i })).not.toBeInTheDocument();
     expect(screen.getByText('LIVE')).toBeInTheDocument();
-
-    rerender(<AppShell />);
   });
 
   it('shows Admin Desk link for admins and toggles theme mode', async () => {
@@ -49,7 +48,8 @@ describe('AppShell', () => {
       }
     });
 
-    expect(screen.getByRole('link', { name: /admin desk/i })).toBeInTheDocument();
+    const nav = screen.getByRole('navigation', { name: /primary navigation/i });
+    expect(within(nav).getByRole('link', { name: /admin desk/i })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /toggle color theme/i }));
     expect(store.getState().theme.mode).toBe('light');
   });

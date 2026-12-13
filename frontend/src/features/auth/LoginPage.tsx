@@ -22,7 +22,7 @@ export function LoginPage() {
     try {
       const response = await login({ email: email.trim(), password }).unwrap();
       dispatch(setCredentials(response));
-      navigate('/');
+      navigate('/events');
     } catch (err) {
       setErrorMsg(getApiErrorMessage(err, 'Unable to sign in with those credentials.'));
     }
