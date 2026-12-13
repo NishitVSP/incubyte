@@ -13,13 +13,23 @@ export interface LogEntry {
 export const logger = {
   info(message: string, meta: Record<string, unknown> = {}): void {
     if (process.env.NODE_ENV === 'test') return;
-    const entry: LogEntry = { level: 'info', message, timestamp: new Date().toISOString(), ...meta };
+    const entry: LogEntry = {
+      level: 'info',
+      message,
+      timestamp: new Date().toISOString(),
+      ...meta
+    };
     console.log(JSON.stringify(entry));
   },
 
   warn(message: string, meta: Record<string, unknown> = {}): void {
     if (process.env.NODE_ENV === 'test') return;
-    const entry: LogEntry = { level: 'warn', message, timestamp: new Date().toISOString(), ...meta };
+    const entry: LogEntry = {
+      level: 'warn',
+      message,
+      timestamp: new Date().toISOString(),
+      ...meta
+    };
     console.warn(JSON.stringify(entry));
   },
 

@@ -172,7 +172,11 @@ export class EventsService {
 
     const minPriceCents = filters.minPrice !== undefined ? toCents(filters.minPrice) : undefined;
     const maxPriceCents = filters.maxPrice !== undefined ? toCents(filters.maxPrice) : undefined;
-    if (minPriceCents !== undefined && maxPriceCents !== undefined && minPriceCents > maxPriceCents) {
+    if (
+      minPriceCents !== undefined &&
+      maxPriceCents !== undefined &&
+      minPriceCents > maxPriceCents
+    ) {
       throw badRequest('minPrice cannot exceed maxPrice', 'INVALID_PRICE_RANGE');
     }
 

@@ -19,7 +19,10 @@ export function badRequest(message: string, code = 'BAD_REQUEST', details?: unkn
   return new HttpError(400, code, message, details);
 }
 
-export function unauthorized(message = 'Authentication required', code = 'UNAUTHORIZED'): HttpError {
+export function unauthorized(
+  message = 'Authentication required',
+  code = 'UNAUTHORIZED'
+): HttpError {
   return new HttpError(401, code, message);
 }
 

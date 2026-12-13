@@ -31,7 +31,10 @@ export function assertCanBook(input: CanBookInput): ValidatedBookingQuote {
   }
 
   if (hasEventStarted(eventTime, now)) {
-    throw conflict('Cannot book tickets for an event that has already started or passed', 'EVENT_PAST');
+    throw conflict(
+      'Cannot book tickets for an event that has already started or passed',
+      'EVENT_PAST'
+    );
   }
 
   if (tickets > seatsAvailable) {

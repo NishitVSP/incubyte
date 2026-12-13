@@ -17,7 +17,9 @@ export interface InMemoryStore {
 /**
  * Builds an in-memory repository suite for fast HTTP contract tests without PostgreSQL.
  */
-export function createInMemoryStore(now: Date = new Date('2026-12-15T12:00:00.000Z')): InMemoryStore {
+export function createInMemoryStore(
+  now: Date = new Date('2026-12-15T12:00:00.000Z')
+): InMemoryStore {
   const users: UserRecord[] = [];
   const events: EventRecord[] = [];
   const bookings: BookingRecord[] = [];
@@ -60,13 +62,18 @@ export function createInMemoryStore(now: Date = new Date('2026-12-15T12:00:00.00
       return events
         .filter((e) => {
           if (!filters.includePast && e.eventTime.getTime() <= currentNow.getTime()) return false;
-          if (filters.name && !e.name.toLowerCase().includes(filters.name.toLowerCase())) return false;
-          if (filters.venue && !e.venue.toLowerCase().includes(filters.venue.toLowerCase())) return false;
-          if (filters.category && e.category.toLowerCase() !== filters.category.toLowerCase()) return false;
+          if (filters.name && !e.name.toLowerCase().includes(filters.name.toLowerCase()))
+            return false;
+          if (filters.venue && !e.venue.toLowerCase().includes(filters.venue.toLowerCase()))
+            return false;
+          if (filters.category && e.category.toLowerCase() !== filters.category.toLowerCase())
+            return false;
           if (filters.from && e.eventTime < filters.from) return false;
           if (filters.to && e.eventTime > filters.to) return false;
-          if (filters.minPriceCents !== undefined && e.ticketPriceCents < filters.minPriceCents) return false;
-          if (filters.maxPriceCents !== undefined && e.ticketPriceCents > filters.maxPriceCents) return false;
+          if (filters.minPriceCents !== undefined && e.ticketPriceCents < filters.minPriceCents)
+            return false;
+          if (filters.maxPriceCents !== undefined && e.ticketPriceCents > filters.maxPriceCents)
+            return false;
           return true;
         })
         .sort((a, b) => a.eventTime.getTime() - b.eventTime.getTime());

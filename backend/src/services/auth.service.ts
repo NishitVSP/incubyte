@@ -53,7 +53,11 @@ export class AuthService {
     private readonly tokenConfig: AuthTokenConfig
   ) {}
 
-  async register(input: { name: string; email: string; password: string }): Promise<AuthResponseDto> {
+  async register(input: {
+    name: string;
+    email: string;
+    password: string;
+  }): Promise<AuthResponseDto> {
     const email = input.email.trim().toLowerCase();
     const existing = await this.users.findByEmail(email);
     if (existing) {

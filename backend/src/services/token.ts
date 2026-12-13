@@ -34,7 +34,11 @@ export function verifyAccessToken(
     throw new Error('Invalid token payload');
   }
   const { sub, email, role } = decoded as Partial<AccessTokenPayload>;
-  if (typeof sub !== 'string' || typeof email !== 'string' || (role !== 'user' && role !== 'admin')) {
+  if (
+    typeof sub !== 'string' ||
+    typeof email !== 'string' ||
+    (role !== 'user' && role !== 'admin')
+  ) {
     throw new Error('Invalid token claims');
   }
   return { sub, email, role };

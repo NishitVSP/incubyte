@@ -1,4 +1,8 @@
-import { EventsService, type EventRecord, type EventRepository } from '../../src/services/events.service';
+import {
+  EventsService,
+  type EventRecord,
+  type EventRepository
+} from '../../src/services/events.service';
 import type { Clock } from '../../src/services/clock.service';
 
 function createFakeEventRepo(): EventRepository {
@@ -35,13 +39,18 @@ function createFakeEventRepo(): EventRepository {
     async search(filters, now) {
       return events.filter((e) => {
         if (!filters.includePast && e.eventTime.getTime() <= now.getTime()) return false;
-        if (filters.name && !e.name.toLowerCase().includes(filters.name.toLowerCase())) return false;
-        if (filters.venue && !e.venue.toLowerCase().includes(filters.venue.toLowerCase())) return false;
-        if (filters.category && e.category.toLowerCase() !== filters.category.toLowerCase()) return false;
+        if (filters.name && !e.name.toLowerCase().includes(filters.name.toLowerCase()))
+          return false;
+        if (filters.venue && !e.venue.toLowerCase().includes(filters.venue.toLowerCase()))
+          return false;
+        if (filters.category && e.category.toLowerCase() !== filters.category.toLowerCase())
+          return false;
         if (filters.from && e.eventTime < filters.from) return false;
         if (filters.to && e.eventTime > filters.to) return false;
-        if (filters.minPriceCents !== undefined && e.ticketPriceCents < filters.minPriceCents) return false;
-        if (filters.maxPriceCents !== undefined && e.ticketPriceCents > filters.maxPriceCents) return false;
+        if (filters.minPriceCents !== undefined && e.ticketPriceCents < filters.minPriceCents)
+          return false;
+        if (filters.maxPriceCents !== undefined && e.ticketPriceCents > filters.maxPriceCents)
+          return false;
         return true;
       });
     },
