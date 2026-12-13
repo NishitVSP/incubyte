@@ -14,6 +14,7 @@ import { createAuthRouter } from './routes/auth.routes';
 import { createBookingsRouter } from './routes/bookings.routes';
 import { createEventsRouter } from './routes/events.routes';
 import { createHealthRouter } from './routes/health.routes';
+import { noopNotifier, type RealtimeNotifier } from './realtime/notify';
 import { AuthService } from './services/auth.service';
 import { BookingsService } from './services/bookings.service';
 import { EventsService } from './services/events.service';
@@ -22,6 +23,7 @@ import { HealthService } from './services/health.service';
 export interface AppDependencies {
   jwtSecret?: string;
   corsOrigin?: string;
+  notifier?: RealtimeNotifier;
   authService?: AuthService;
   eventsService?: EventsService;
   bookingsService?: BookingsService;
@@ -42,6 +44,7 @@ export function createApp(deps: AppDependencies = {}): Express {
     return pool;
   };
 
+  const notifier = deps.notifier ?? noopNotifier;
   const authService =
     deps.authService ??
     new AuthService(new PgUserRepository(resolvePool()), {
@@ -49,9 +52,11 @@ export function createApp(deps: AppDependencies = {}): Express {
       jwtExpiresIn: env.JWT_EXPIRES_IN
     });
   const eventsService =
-    deps.eventsService ?? new EventsService(new PgEventRepository(resolvePool()));
+    deps.eventsService ??
+    new EventsService(new PgEventRepository(resolvePool()), undefined, notifier);
   const bookingsService =
-    deps.bookingsService ?? new BookingsService(new PgBookingRepository(resolvePool()));
+    deps.bookingsService ??
+    new BookingsService(new PgBookingRepository(resolvePool()), undefined, notifier);
   const healthService = deps.healthService ?? new HealthService(resolvePool());
 
   const app = express();

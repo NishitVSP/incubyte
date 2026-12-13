@@ -1,6 +1,7 @@
 import { createId } from '../db/ids';
 import { fromCents } from '../domain/money';
 import { badRequest, notFound } from '../http/errors';
+import { noopNotifier, type RealtimeNotifier } from '../realtime/notify';
 import type { BookingDto } from '../shared/api-types';
 import type { BookingStatus } from '../shared/statuses';
 import { systemClock, type Clock } from './clock.service';
@@ -22,6 +23,7 @@ export interface BookingRecord {
     venue: string;
     category: string;
     eventTime: Date;
+    seatsAvailable?: number;
   };
 }
 
@@ -73,7 +75,8 @@ function toBookingDto(record: BookingRecord): BookingDto {
 export class BookingsService {
   constructor(
     private readonly bookings: BookingRepository,
-    private readonly clock: Clock = systemClock
+    private readonly clock: Clock = systemClock,
+    private readonly notifier: RealtimeNotifier = noopNotifier
   ) {}
 
   async bookTickets(eventId: string, userId: string, tickets: number): Promise<BookingDto> {
@@ -94,7 +97,15 @@ export class BookingsService {
     if (!record) {
       throw notFound('Event not found', 'EVENT_NOT_FOUND');
     }
-    return toBookingDto(record);
+    const dto = toBookingDto(record);
+    this.notifier.bookingChanged(dto);
+    if (record.event.seatsAvailable !== undefined) {
+      this.notifier.seatsChanged({
+        eventId: record.eventId,
+        seatsAvailable: record.event.seatsAvailable
+      });
+    }
+    return dto;
   }
 
   async listMyBookings(userId: string): Promise<BookingDto[]> {
@@ -111,6 +122,14 @@ export class BookingsService {
     if (!record) {
       throw notFound('Booking not found', 'BOOKING_NOT_FOUND');
     }
-    return toBookingDto(record);
+    const dto = toBookingDto(record);
+    this.notifier.bookingChanged(dto);
+    if (record.event.seatsAvailable !== undefined) {
+      this.notifier.seatsChanged({
+        eventId: record.eventId,
+        seatsAvailable: record.event.seatsAvailable
+      });
+    }
+    return dto;
   }
 }

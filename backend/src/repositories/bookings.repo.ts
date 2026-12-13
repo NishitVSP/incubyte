@@ -36,6 +36,7 @@ interface BookingJoinRow {
   event_venue: string;
   event_category: string;
   event_time: Date | string;
+  event_seats_available?: number;
 }
 
 function mapJoinRow(row: BookingJoinRow): BookingRecord {
@@ -55,7 +56,10 @@ function mapJoinRow(row: BookingJoinRow): BookingRecord {
       name: row.event_name,
       venue: row.event_venue,
       category: row.event_category,
-      eventTime: new Date(row.event_time)
+      eventTime: new Date(row.event_time),
+      ...(row.event_seats_available !== undefined
+        ? { seatsAvailable: Number(row.event_seats_available) }
+        : {})
     }
   };
 }
@@ -93,12 +97,14 @@ export class PgBookingRepository implements BookingRepository {
         now: input.now
       });
 
-      await client.query(
+      const updatedEventRes = await client.query<{ seats_available: number }>(
         `UPDATE events
          SET seats_available = seats_available - $2, updated_at = NOW()
-         WHERE id = $1`,
+         WHERE id = $1
+         RETURNING seats_available`,
         [event.id, quote.tickets]
       );
+      const remainingSeats = Number(updatedEventRes.rows[0]!.seats_available);
 
       const bookingRes = await client.query<{
         id: string;
@@ -143,7 +149,8 @@ export class PgBookingRepository implements BookingRepository {
           name: event.name,
           venue: event.venue,
           category: event.category,
-          eventTime
+          eventTime,
+          seatsAvailable: remainingSeats
         }
       };
     }, this.pool);
@@ -204,15 +211,17 @@ export class PgBookingRepository implements BookingRepository {
         [row.id, input.now]
       );
 
-      await client.query(
-        `UPDATE events SET seats_available = seats_available + $2, updated_at = NOW() WHERE id = $1`,
+      const updatedEventRes = await client.query<{ seats_available: number }>(
+        `UPDATE events SET seats_available = seats_available + $2, updated_at = NOW() WHERE id = $1 RETURNING seats_available`,
         [row.event_id, Number(row.tickets)]
       );
+      const restoredSeats = Number(updatedEventRes.rows[0]!.seats_available);
 
       return mapJoinRow({
         ...row,
         status: 'cancelled',
-        cancelled_at: input.now
+        cancelled_at: input.now,
+        event_seats_available: restoredSeats
       });
     }, this.pool);
   }

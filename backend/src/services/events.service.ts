@@ -4,6 +4,7 @@ import { assertValidSeatAddition, normalizeEventCode } from '../domain/event';
 import { fromCents, toCents } from '../domain/money';
 import { parseEventDateTime } from '../domain/time';
 import { badRequest, conflict, notFound } from '../http/errors';
+import { noopNotifier, type RealtimeNotifier } from '../realtime/notify';
 import type { EventDto } from '../shared/api-types';
 import { systemClock, type Clock } from './clock.service';
 
@@ -118,7 +119,8 @@ function toEventDto(record: EventRecord): EventDto {
 export class EventsService {
   constructor(
     private readonly events: EventRepository,
-    private readonly clock: Clock = systemClock
+    private readonly clock: Clock = systemClock,
+    private readonly notifier: RealtimeNotifier = noopNotifier
   ) {}
 
   async createEvent(input: CreateEventInput, actorUserId: string): Promise<EventDto> {
@@ -147,7 +149,9 @@ export class EventsService {
         seatsAvailable: input.seatsAvailable,
         createdBy: actorUserId
       });
-      return toEventDto(created);
+      const dto = toEventDto(created);
+      this.notifier.eventCreated(dto);
+      return dto;
     } catch (err) {
       if (isUniqueViolation(err)) {
         throw conflict(`Event code "${eventCode}" already exists`, 'DUPLICATE_EVENT_CODE');
@@ -231,7 +235,9 @@ export class EventsService {
       if (!updated) {
         throw notFound('Event not found', 'EVENT_NOT_FOUND');
       }
-      return toEventDto(updated);
+      const dto = toEventDto(updated);
+      this.notifier.eventUpdated(dto);
+      return dto;
     } catch (err) {
       if (isUniqueViolation(err)) {
         throw conflict('Event code already exists', 'DUPLICATE_EVENT_CODE');
@@ -245,6 +251,7 @@ export class EventsService {
     if (!deleted) {
       throw notFound('Event not found', 'EVENT_NOT_FOUND');
     }
+    this.notifier.eventDeleted(id);
   }
 
   async addSeats(id: string, seats: number): Promise<EventDto> {
@@ -253,6 +260,9 @@ export class EventsService {
     if (!updated) {
       throw notFound('Event not found', 'EVENT_NOT_FOUND');
     }
-    return toEventDto(updated);
+    const dto = toEventDto(updated);
+    this.notifier.eventUpdated(dto);
+    this.notifier.seatsChanged({ eventId: dto.id, seatsAvailable: dto.seatsAvailable });
+    return dto;
   }
 }

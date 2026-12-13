@@ -52,7 +52,10 @@ describe('Socket.IO realtime updates (integration)', () => {
 
     const app = createApp({
       jwtSecret,
-      authService: new AuthService(new PgUserRepository(db.pool), { jwtSecret, jwtExpiresIn: '1h' }),
+      authService: new AuthService(new PgUserRepository(db.pool), {
+        jwtSecret,
+        jwtExpiresIn: '1h'
+      }),
       eventsService: new EventsService(new PgEventRepository(db.pool), undefined, notifier),
       bookingsService: new BookingsService(new PgBookingRepository(db.pool), undefined, notifier),
       healthService: new HealthService(db.pool)

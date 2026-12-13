@@ -1,8 +1,10 @@
+import http from 'node:http';
 import { createApp } from './app';
 import { getEnv } from './config/env';
 import { runMigrations } from './db/migrator';
 import { closePool, getPool } from './db/pool';
 import { logger } from './observability/logger';
+import { createRealtimeServer, createSocketNotifier } from './realtime/io';
 
 async function start(): Promise<void> {
   const env = getEnv();
@@ -10,14 +12,24 @@ async function start(): Promise<void> {
 
   await runMigrations(pool);
 
-  const app = createApp();
-  const server = app.listen(env.PORT, () => {
+  const httpServer = http.createServer();
+  const io = createRealtimeServer(httpServer, {
+    jwtSecret: env.JWT_SECRET,
+    corsOrigin: env.CORS_ORIGIN
+  });
+  const notifier = createSocketNotifier(io);
+
+  const app = createApp({ notifier });
+  httpServer.on('request', app);
+
+  httpServer.listen(env.PORT, () => {
     logger.info('server_started', { port: env.PORT, env: env.NODE_ENV });
   });
 
   const shutdown = async (signal: string) => {
     logger.info('server_stopping', { signal });
-    server.close(async () => {
+    io.close();
+    httpServer.close(async () => {
       await closePool();
       process.exit(0);
     });

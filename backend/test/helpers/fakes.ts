@@ -132,7 +132,8 @@ export function createInMemoryStore(
           name: event.name,
           venue: event.venue,
           category: event.category,
-          eventTime: event.eventTime
+          eventTime: event.eventTime,
+          seatsAvailable: event.seatsAvailable
         }
       };
       bookings.push(record);
@@ -157,7 +158,13 @@ export function createInMemoryStore(
       booking.status = 'cancelled';
       booking.cancelledAt = cancelNow;
       event.seatsAvailable += booking.tickets;
-      return { ...booking };
+      return {
+        ...booking,
+        event: {
+          ...booking.event,
+          seatsAvailable: event.seatsAvailable
+        }
+      };
     }
   };
 
