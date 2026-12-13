@@ -166,12 +166,18 @@ Open `http://localhost:5173/` in your browser (Vite proxies `/api` and `/socket.
 
 ## Screenshots
 
-> Add screenshots of the running application under `docs/screenshots/` before final submission:
-> - `docs/screenshots/landing-hero.png` — Public landing page & live seat matrix
-> - `docs/screenshots/seat-map-cinema.png` — Category-custom pictorial seat selection
-> - `docs/screenshots/seat-map-sports.png` — Interactive sports stadium oval & stands
-> - `docs/screenshots/my-bookings.png` — Attendee bookings & cancellation view
-> - `docs/screenshots/admin-desk.png` — Admin events desk & seat replenishment
+### Landing Page & Live Seat Matrix
+![Landing Hero](docs/screenshots/landing-hero.png)
+
+### Category-Custom Pictorial Seat Maps (Cinema & Sports Stadium)
+![Cinema Seat Map](docs/screenshots/seat-map-cinema.png)
+![Sports Stadium Seat Map](docs/screenshots/seat-map-sports.png)
+
+### My Bookings & Cancellation
+![My Bookings](docs/screenshots/my-bookings.png)
+
+### Admin Events Desk
+![Admin Desk](docs/screenshots/admin-desk.png)
 
 ---
 
