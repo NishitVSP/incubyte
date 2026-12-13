@@ -97,4 +97,20 @@ describe('EventsDashboard', () => {
     await user.click(within(dialog).getByRole('button', { name: /confirm booking/i }));
     expect(bookTicketsMock).toHaveBeenCalledWith({ eventId: 'evt-1', tickets: 3 });
   });
+
+  it('activates search filters and clears them cleanly', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<EventsDashboard />);
+
+    const nameInput = screen.getByLabelText(/event name/i);
+    await user.type(nameInput, 'Midnight');
+
+    expect(screen.getByRole('button', { name: /clear filters/i })).toBeInTheDocument();
+    expect(screen.getByTestId('event-row-evt-1')).toBeInTheDocument();
+    expect(screen.queryByTestId('event-row-evt-2')).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /clear filters/i }));
+    expect(nameInput).toHaveValue('');
+    expect(screen.getByTestId('event-row-evt-2')).toBeInTheDocument();
+  });
 });

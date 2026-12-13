@@ -84,4 +84,39 @@ describe('AdminDeskPage', () => {
     await user.click(within(dialog).getByRole('button', { name: /create event/i }));
     expect(createEventMock).toHaveBeenCalledTimes(1);
   });
+
+  it('edits an existing event and validates seat addition counts', async () => {
+    const user = userEvent.setup();
+    updateEventMock.mockReturnValue({ unwrap: () => Promise.resolve({}) });
+
+    renderWithProviders(<AdminDeskPage />);
+    const row = screen.getByTestId('admin-event-row-evt-1');
+
+    // Invalid 0 seat addition rejected inline
+    await user.click(within(row).getByRole('button', { name: /\+ seats/i }));
+    let dialog = screen.getByRole('dialog');
+    const seatsInput = within(dialog).getByLabelText(/seats to add/i);
+    await user.clear(seatsInput);
+    await user.type(seatsInput, '0');
+    await user.click(within(dialog).getByRole('button', { name: /add seats/i }));
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent(/at least 1/i);
+    expect(addSeatsMock).not.toHaveBeenCalled();
+
+    await user.click(within(dialog).getByRole('button', { name: /cancel/i }));
+
+    // Edit existing event
+    await user.click(within(row).getByRole('button', { name: /^edit$/i }));
+    dialog = screen.getByRole('dialog');
+    const venueInput = within(dialog).getByLabelText(/venue/i);
+    await user.clear(venueInput);
+    await user.type(venueInput, 'Updated Arena');
+    await user.click(within(dialog).getByRole('button', { name: /save changes/i }));
+
+    expect(updateEventMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        id: 'evt-1',
+        patch: expect.objectContaining({ venue: 'Updated Arena' })
+      })
+    );
+  });
 });

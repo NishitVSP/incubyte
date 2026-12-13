@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { useState } from 'react';
 import { SeatMapPicker } from './SeatMapPicker';
 
 describe('SeatMapPicker', () => {
@@ -58,6 +59,60 @@ describe('SeatMapPicker', () => {
     );
 
     expect(screen.getByText(/comedy stage/i)).toBeInTheDocument();
-    expect(screen.getByText(/front cabaret/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/front cabaret/i).length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('disables all seats when sold out and shows front-tier note for large capacities', () => {
+    const { rerender } = render(
+      <SeatMapPicker
+        eventId="evt-sold-out"
+        category="movie"
+        seatsAvailable={0}
+        selectedSeats={[]}
+        onChangeSelectedSeats={vi.fn()}
+      />
+    );
+
+    expect(screen.queryAllByRole('button', { name: /available/i })).toHaveLength(0);
+
+    rerender(
+      <SeatMapPicker
+        eventId="evt-large"
+        category="concert"
+        seatsAvailable={120}
+        selectedSeats={[]}
+        onChangeSelectedSeats={vi.fn()}
+      />
+    );
+
+    expect(screen.getByText(/main concert stage/i)).toBeInTheDocument();
+    expect(screen.getByText(/120 total available/i)).toBeInTheDocument();
+  });
+
+  it('deselects an already selected seat when clicked again', async () => {
+    const user = userEvent.setup();
+
+    function ControlledHarness() {
+      const [seats, setSeats] = useState<string[]>([]);
+      return (
+        <SeatMapPicker
+          eventId="evt-conf"
+          category="conference"
+          seatsAvailable={20}
+          selectedSeats={seats}
+          onChangeSelectedSeats={setSeats}
+        />
+      );
+    }
+
+    render(<ControlledHarness />);
+
+    expect(screen.getByText(/keynote podium/i)).toBeInTheDocument();
+    const firstAvailable = screen.getAllByRole('button', { name: /available/i })[0]!;
+    await user.click(firstAvailable);
+    expect(firstAvailable).toHaveAttribute('aria-pressed', 'true');
+
+    await user.click(firstAvailable);
+    expect(firstAvailable).toHaveAttribute('aria-pressed', 'false');
   });
 });

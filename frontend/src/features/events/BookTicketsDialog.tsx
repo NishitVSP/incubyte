@@ -97,7 +97,7 @@ export function BookTicketsDialog({ event, onClose, onSuccess }: BookTicketsDial
 
   return (
     <Dialog open={Boolean(event)} onClose={onClose} fullScreen={isMobile} fullWidth maxWidth="md">
-      <form onSubmit={handleSubmit} className="flex h-full flex-col">
+      <form onSubmit={handleSubmit} noValidate className="flex h-full flex-col">
         <DialogTitle className="flex flex-wrap items-center justify-between gap-2 font-sans text-lg font-bold">
           <span>Select Seats &amp; Book</span>
           <Chip label={event.category} size="small" color="primary" variant="outlined" />

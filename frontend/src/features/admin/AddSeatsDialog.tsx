@@ -52,7 +52,7 @@ export function AddSeatsDialog({ event, onClose, onAdded }: AddSeatsDialogProps)
 
   return (
     <Dialog open={Boolean(event)} onClose={onClose} fullWidth maxWidth="xs">
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} noValidate>
         <DialogTitle className="text-xl font-bold">Add Seats</DialogTitle>
         <DialogContent dividers>
           <Stack spacing={2}>

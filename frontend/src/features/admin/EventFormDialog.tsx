@@ -108,7 +108,7 @@ export function EventFormDialog({ open, editingEvent, onClose, onSaved }: EventF
 
   return (
     <Dialog open={open} onClose={onClose} fullScreen={isMobile} fullWidth maxWidth="sm">
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} noValidate>
         <DialogTitle className="text-xl font-bold">
           {editingEvent ? 'Edit Event' : 'Create Event'}
         </DialogTitle>
